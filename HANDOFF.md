@@ -60,7 +60,7 @@ red MUs show doubled/missed-spike scatter).
 
 ## Answers from Greg (2026-12-15)
 - Step 4 = compare **CKC** (Holobar & Zazula 2007) vs **BSS** (Negro et al. 2016 fastICA + CKC refinement).
-  Open references: MUedit (Avrillon et al., eLife 2024, GPL-3), Holobar/Negro comparison PMC5015010,
+  Open references: MUedit (Avrillon et al., eLife 2024, GPL-3), PMC5015010 (= Chen, Holobar et al. 2016, FastICA peel-off vs CKC agreement; not Negro 2016),
   arXiv 2502.04065 (convolutive BSS theory to practice).
 - Current tool producing v23 files is an internal MATLAB program (not shared). Greg shared the cleaning
   caller scripts, now in `matlab_reference/`:
@@ -79,14 +79,19 @@ red MUs show doubled/missed-spike scatter).
 
 - 18:29 UTC: Rebuild decomposition (CKC, BSS) and the editor FROM THE PAPERS (internal code not shared).
   Hold off on step 4 for now. Step 2 waits for a sample .otb+ file.
-- Bias of decomposition methods against older adults: handled in a separate project thread.
+- Bias of decomposition methods against older adults: evaluated in `docs/ageing_bias_evaluation.md`
+  (2026-12-15). Short version: no direct test exists; the likely bias is in which MUs are found and spike-train
+  accuracy (NMJ jitter breaks the fixed-MUAP assumption), not only yield. Plan: simulation first (emgforge, MIT),
+  then analysis of existing data with fat/MED covariates. Needs participant ages, sex, ultrasound MED, MVC.
 
 ## Open questions for Greg
+1. Ages, sex, ultrasound fat / muscle-electrode distance and MVC per participant (for the ageing-bias analysis).
 2. Need a sample `.otb+` file (step 2) and the trial-14 / 15_VL decomposed files to finish step 1.
 3. What is the orange line in the CHECK torque panel (target trace?)
 4. Amplifier model (grid is 13x5, see pchanNM2).
 
 ## Repo layout
+- `docs/ageing_bias_evaluation.md` ageing-bias evaluation and test plan
 - `mudecomp/io.py` readers; `mudecomp/checkplot.py` CHECK figure
 - `scripts/check_against_pdf.py` step-1 script
 - `reports/step1/` PDF renders (`*_PDF.png`), re-drawn figures (`*_recreated.png`), `summary.txt`
