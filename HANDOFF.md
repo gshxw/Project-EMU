@@ -58,8 +58,18 @@ Top: Torque vs time. Bottom: instantaneous discharge rate (fsamp/ISI) of MU i pl
 panel: source unknown (not in .mat). These PDFs show RAW decomposer output (not yet manually edited:
 red MUs show doubled/missed-spike scatter).
 
+## Answers from Greg (2026-12-15)
+- Step 4 = compare **CKC** (Holobar & Zazula 2007) vs **BSS** (Negro et al. 2016 fastICA + CKC refinement).
+  Open references: MUedit (Avrillon et al., eLife 2024, GPL-3), Holobar/Negro comparison PMC5015010,
+  arXiv 2502.04065 (convolutive BSS theory to practice).
+- Current tool producing v23 files is an internal MATLAB program. Greg says he shared its scripts, but
+  none were found in project files as of 18:25 UTC.
+- No .otb+ sample available yet.
+- Repo: private `Project-EMU` on Greg's personal GitHub (gshxw). The Claude integration cannot create repos
+  (403 "Resource not accessible by integration"), so Greg must create it empty; then push this local repo.
+
 ## Open questions for Greg
-1. Which is the "other" decomposition method? (Holobar CKC/DEMUSE, MUedit by Avrillon et al., or other?)
+1. Re-upload the MATLAB scripts (not found).
 2. Need a sample `.otb+` file (step 2) and the trial-14 / 15_VL decomposed files to finish step 1.
 3. What is the orange line in the CHECK torque panel (target trace?)
 4. Grid model and amplifier (Quattrocento? 13x5 grid GR08MM1305?) - needed for channel layout / neighbours.
