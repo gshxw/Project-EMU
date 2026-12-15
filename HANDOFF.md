@@ -8,7 +8,7 @@ Re-create Greg's current HD-sEMG workflow (now done with other labs' MATLAB tool
 2. `.otb+` -> EMG .mat (`EMG`, `EMGall`, `Torque`, `allbadchan`), with automated bad-channel rejection
    based on parameters / deviation from the norm (currently channels are picked by hand).
 3. EMG .mat -> `*_v23decomposed.mat` (decomposition).
-4. Run both major decomposition methods (Francesco Negro's, and a second one: TBD, see Open questions)
+4. Run both major decomposition methods (Francesco Negro's, and CKC vs BSS, see Answers)
    on the same data and compare MU yield.
 5. Human-in-the-loop decomposition checker/editor (add/remove spikes, accept/reject MUs).
 6. Later: train a model from screen recordings of Greg editing spike trains, to pre-clean MUs before a
@@ -81,8 +81,7 @@ red MUs show doubled/missed-spike scatter).
 1. Can the internal v23 decomposition code or `improve_decomposition_V31` be shared? (Otherwise rebuilt from papers.)
 2. Need a sample `.otb+` file (step 2) and the trial-14 / 15_VL decomposed files to finish step 1.
 3. What is the orange line in the CHECK torque panel (target trace?)
-4. Grid model and amplifier (Quattrocento? 13x5 grid GR08MM1305?) - needed for channel layout / neighbours.
-5. Is the Negro MATLAB code that produced v23 available to read (for a faithful port)?
+4. Amplifier model (grid is 13x5, see pchanNM2).
 
 ## Repo layout
 - `mudecomp/io.py` readers; `mudecomp/checkplot.py` CHECK figure
