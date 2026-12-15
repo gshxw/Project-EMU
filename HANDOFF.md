@@ -77,8 +77,11 @@ red MUs show doubled/missed-spike scatter).
 - No .otb+ sample available yet.
 - Repo: private `gshxw/project-emu` (Greg created it; the Claude integration cannot create repos).
 
+- 18:29 UTC: Rebuild decomposition (CKC, BSS) and the editor FROM THE PAPERS (internal code not shared).
+  Hold off on step 4 for now. Step 2 waits for a sample .otb+ file.
+- Bias of decomposition methods against older adults: handled in a separate project thread.
+
 ## Open questions for Greg
-1. Can the internal v23 decomposition code or `improve_decomposition_V31` be shared? (Otherwise rebuilt from papers.)
 2. Need a sample `.otb+` file (step 2) and the trial-14 / 15_VL decomposed files to finish step 1.
 3. What is the orange line in the CHECK torque panel (target trace?)
 4. Amplifier model (grid is 13x5, see pchanNM2).
