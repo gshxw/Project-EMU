@@ -16,8 +16,8 @@ Re-create Greg's current HD-sEMG workflow (now done with other labs' MATLAB tool
 
 ## Project rules (from Greg)
 - Keep this handoff doc current.
-- Code lives in a PRIVATE GitHub repo (not created yet: GitHub not linked in the Claude session as of
-  2026-12-15; code currently lives at `/mnt/project-files/mu-decomp/` as a local git repo).
+- Code lives in PRIVATE GitHub repo `gshxw/project-emu` (pushed 2026-12-15). A working copy is also at
+  `/mnt/project-files/mu-decomp/` (shared project folder).
 - GPL/MIT code may be reused; attribute it (add to `ATTRIBUTION.md` when used).
 
 ## Status log
@@ -62,14 +62,23 @@ red MUs show doubled/missed-spike scatter).
 - Step 4 = compare **CKC** (Holobar & Zazula 2007) vs **BSS** (Negro et al. 2016 fastICA + CKC refinement).
   Open references: MUedit (Avrillon et al., eLife 2024, GPL-3), Holobar/Negro comparison PMC5015010,
   arXiv 2502.04065 (convolutive BSS theory to practice).
-- Current tool producing v23 files is an internal MATLAB program. Greg says he shared its scripts, but
-  none were found in project files as of 18:25 UTC.
+- Current tool producing v23 files is an internal MATLAB program (not shared). Greg shared the cleaning
+  caller scripts, now in `matlab_reference/`:
+  - `to_improve_CALLER_v27_MUC2024.m`: loops over `*_v23decomposed.mat`, loads the matching trial .mat,
+    builds the 13x5 grid map `pchanNM2` (top-left corner empty), makes `SIG1` (grid cell array of
+    EMGall rows), `AUX` = [scaled -Torque (0..25 + 20), ch1/std*10], saves `*_MUCLEANED.mat` (v7.3), then
+    calls `improve_decomposition_V31(DECOMPOSED)` (protected .p editor, not available) with
+    DMODE 'LSD', DRMAX 50 (red-line threshold 50 pps), LOCAL_OPT 0.
+  - `updateAllMatFilePaths.m`: rewrites the `PathName` variable in every .mat in a folder to pwd.
+  Grid map pchanNM2 (rows 1..13, cols 1..5, channel numbers within the 64-ch grid):
+  [nan 1 2 3 4; 16 8 7 6 5; 15 14 13 12 11; 19 18 17 9 10; 20 21 22 23 24; 28 29 30 31 32;
+   25 26 27 33 34; 35 36 37 38 39; 45 46 47 48 40; 44 43 42 41 49; 54 53 52 51 50; 55 56 64 63 62;
+   57 58 59 60 61]  -> use for neighbour-based bad-channel detection (step 2) and the editor (step 5).
 - No .otb+ sample available yet.
-- Repo: private `Project-EMU` on Greg's personal GitHub (gshxw). The Claude integration cannot create repos
-  (403 "Resource not accessible by integration"), so Greg must create it empty; then push this local repo.
+- Repo: private `gshxw/project-emu` (Greg created it; the Claude integration cannot create repos).
 
 ## Open questions for Greg
-1. Re-upload the MATLAB scripts (not found).
+1. Can the internal v23 decomposition code or `improve_decomposition_V31` be shared? (Otherwise rebuilt from papers.)
 2. Need a sample `.otb+` file (step 2) and the trial-14 / 15_VL decomposed files to finish step 1.
 3. What is the orange line in the CHECK torque panel (target trace?)
 4. Grid model and amplifier (Quattrocento? 13x5 grid GR08MM1305?) - needed for channel layout / neighbours.
